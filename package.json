@@ -1,0 +1,25 @@
+{
+  "name": "agentlink-task-manager-demo",
+  "version": "1.0.0",
+  "description": "Simple task management API demo for Frontegg AgentLink",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "agentlink",
+    "frontegg",
+    "task-management",
+    "mcp",
+    "ai-agents"
+  ],
+  "author": "Frontegg Solutions Engineering",
+  "license": "MIT",
+  "dependencies": {
+    "@ngrok/ngrok": "^1.5.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2"
+  }
+}
