@@ -1,14 +1,21 @@
 # AgentLink Task Manager Demo
 
-A simple demonstration of Frontegg's AgentLink product - showing how AI agents can interact with SaaS APIs through the Model Context Protocol (MCP).
+A simple demonstration of Frontegg's [AgentLink](https://frontegg.com/blog/introducing-agentlink) product - showing how AI agents can interact with SaaS APIs through the Model Context Protocol (MCP).
 
 ## What This Demo Shows
 
 This demo showcases the AgentLink value proposition:
-1. **Upload your API spec** - The `task-management-api.json` file represents your existing API
+1. **Upload your API spec** - The `task-management-api.json` file represents a basic task management API for demonstration purposes
 2. **AgentLink auto-generates tools** - AI agents can understand and call your API endpoints
 3. **Agents interact naturally** - Users can say "Create a task for the Q4 review" instead of making manual API calls
 4. **See results in real-time** - The SPA shows tasks created/updated by AI agents
+
+### Key Benefits:
+- **Fast Time to Value**: API to agent-ready in minutes
+- **No Vendor Lock-in**: Standard OpenAPI spec, standard OAuth
+- **Security Built-in**: Existing access controls apply to agents
+- **Agent IAM**: Can extend with agent-specific permissions via AgentLink
+- **Analytics**: Track how agents use your API (via AgentLink dashboard)
 
 ![Task Manager UI](screenshots/ui_init.png)
 *The web interface showing initial tasks and the public ngrok URL for Frontegg configuration*
@@ -28,13 +35,33 @@ agentlink/
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Create Frontegg Account & Upload API Spec (Prerequisite)
+
+**Skip this step if you already have a Frontegg account configured with AgentLink.**
+
+1. Navigate to [portal.frontegg.com](https://portal.frontegg.com)
+2. Select your preferred deployment region from the region selector
+3. On the onboarding screen, select **"Make your applications agent-ready"**
+
+![Account Type Selection](screenshots/account_type_selection.png)
+*Select "Make your applications agent-ready" to enable AgentLink features*
+
+4. Follow the onboarding instructions to upload the `task-management-api.json` file
+   - This OpenAPI spec defines a basic task management API for demonstration purposes
+   - AgentLink will auto-generate MCP tools based on your API endpoints
+5. Copy the **MCP Gateway URL** provided by Frontegg (e.g., `https://your-gateway.mcp-gw.us.frontegg.com`)
+6. **Note:** You can update your API spec later from the **Tools** tab in your Frontegg portal
+
+![Update API Spec](screenshots/update_api_spec.png)
+*You can modify or update your API spec anytime from the Tools tab*
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure ngrok (Required for Remote Access)
+### 3. Configure ngrok (Required for Remote Access)
 
 The server uses ngrok to create a public URL for demo purposes.
 
@@ -51,7 +78,7 @@ ngrok config add-authtoken YOUR_NGROK_TOKEN
 
 Get your free token at: https://dashboard.ngrok.com/get-started/your-authtoken
 
-### 3. Start the API Server
+### 4. Start the API Server
 
 ```bash
 npm start
@@ -68,20 +95,15 @@ The server will start on `http://localhost:3000` and display a public ngrok URL 
 ![Frontegg Configuration](screenshots/frontegg_configuration.png)
 *Update your API base URL in Frontegg after each server restart*
 
-### 4. Open the Frontend
+### 5. Open the Frontend
 
 Open your browser to `http://localhost:3000` to see the task management interface.
 
-### 5. Upload API Spec to Frontegg AgentLink
+### 6. Connect Your AI Agent to Frontegg MCP Gateway
 
-1. Log into your Frontegg portal
-2. Navigate to AgentLink / Agent Connector
-3. Upload the `task-management-api.json` file
-4. AgentLink will auto-generate MCP tools for your API
-5. Copy the **MCP Gateway URL** provided by Frontegg (e.g., `https://your-gateway.mcp-gw.us.frontegg.com`)
+These instructions work for Claude Desktop, Claude Code, OpenAI ChatGPT, Google Gemini, and other AI agents that support MCP.
 
-### 6. Connect Claude Desktop to Frontegg MCP Gateway
-
+**For Claude Desktop/Claude Code:**
 1. Open **Claude Desktop** or **Claude Code**
 2. Click on your **name** in the **bottom left corner** of the UI
 3. Click on **Connectors**
@@ -93,6 +115,8 @@ Open your browser to `http://localhost:3000` to see the task management interfac
 9. After authentication, you should see a confirmation that you're connected
 10. The agent will now have access to tools like `createTask`, `listTasks`, `updateTask`, etc.
 
+**For other AI agents:** Refer to your AI agent's documentation for connecting to MCP servers.
+
 ## How to Demo AgentLink
 
 ### Step 1: Show the Current State
@@ -100,11 +124,11 @@ Open the SPA at `http://localhost:3000` and show the existing tasks.
 
 ### Step 2: Connect an AI Agent (via AgentLink)
 Once you've uploaded the API spec to Frontegg AgentLink:
-- Follow the instructions in [Step 5](#5-connect-claude-desktop-to-frontegg-mcp-gateway) above to connect Claude Desktop to your Frontegg MCP Gateway
+- Follow the instructions in [Step 6](#6-connect-your-ai-agent-to-frontegg-mcp-gateway) above to connect your AI agent (Claude Desktop, ChatGPT, Gemini, etc.) to your Frontegg MCP Gateway
 - The agent will have access to tools like `createTask`, `listTasks`, `updateTask`, etc.
 
 ### Step 3: Use Natural Language
-In Claude Desktop, you can say things like:
+In your AI agent (Claude Desktop, ChatGPT, etc.), you can say things like:
 
 ```
 "Create a new task for preparing the investor pitch deck,
@@ -136,7 +160,7 @@ The demo API implements these endpoints (defined in the OpenAPI spec):
 
 ### Quick Start - Test These Prompts
 
-Once connected, try these prompts in Claude Desktop to test the integration:
+Once connected, try these prompts in your AI agent (Claude Desktop, ChatGPT, Gemini, etc.) to test the integration:
 
 **1. List all tasks:**
 ```
@@ -232,12 +256,6 @@ Edit `index.html` to change how tasks are displayed or add new features.
 - **Storage**: In-memory (resets on server restart)
 - **API Spec**: OpenAPI 3.0.3
 
-### Browser Compatibility
-Works in all modern browsers (Chrome, Firefox, Safari, Edge).
-
-### CORS
-The server has CORS enabled for local development.
-
 ## Troubleshooting
 
 **After restarting the server, agents can't create/update tasks?**
@@ -269,26 +287,7 @@ The server has CORS enabled for local development.
 
 1. **Upload the spec** to your Frontegg AgentLink portal
 2. **Configure authentication** (OAuth settings in Frontegg)
-3. **Connect Claude Desktop** or another MCP client
+3. **Connect your AI agent** (Claude Desktop, ChatGPT, Gemini, or another MCP-compatible client)
 4. **Test natural language requests** and watch tasks appear
 5. **Show prospects** how easy it is to make APIs agent-accessible
 
-## AgentLink Value Proposition
-
-This demo showcases:
-- **Fast Time to Value**: API to agent-ready in minutes
-- **No Vendor Lock-in**: Standard OpenAPI spec, standard OAuth
-- **Security Built-in**: Existing access controls apply to agents
-- **Agent IAM**: Can extend with agent-specific permissions via AgentLink
-- **Analytics**: Track how agents use your API (via AgentLink dashboard)
-
-## Support
-
-For questions about:
-- **This demo**: Contact Frontegg Solutions Engineering
-- **AgentLink product**: Visit https://frontegg.com/product/agentlink
-- **Technical docs**: Check your Frontegg portal documentation
-
-## License
-
-MIT License - Free to use for demonstrations and proof-of-concepts.
